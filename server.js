@@ -1,10 +1,12 @@
 require("dotenv").config();
 
 const express = require("express");
+const path = require("node:path");
 
 const app = express();
 
 app.use(express.json());
+app.use("/promotions", express.static(path.join(__dirname, "public", "promotions")));
 
 const PORT = process.env.PORT || 3000;
 
@@ -98,14 +100,16 @@ function getPageAccessToken(pageId){
 |--------------------------------------------------------------------------
 */
 
+const PROMO_IMAGE_BASE_URL = "https://bot.modificasalonandspa.com/promotions/christmas-2026";
 const PROMO_IMAGES = [
-    "https://user39287.na.imgto.link/public/20261001/earlyber1-1.avif",
-    "https://user39287.na.imgto.link/public/20261001/earlyber2-1.avif",
-    "https://user39287.na.imgto.link/public/20261001/earlyber3-1.avif",
-    "https://user39287.na.imgto.link/public/20261001/earlyber4-1.avif",
-    "https://user39287.na.imgto.link/public/20261001/earlyber5.avif",
-    "https://user39287.na.imgto.link/public/20261001/earlyber6.avif"
-];
+    "christmas-beauty-treats.jpg",
+    "hair-color.jpg",
+    "hair-treatment.jpg",
+    "hair-rebond.jpg",
+    "lash-and-nails.jpg",
+    "christmas-glam.jpg",
+    "slimming-and-waxing.jpg"
+].map(filename => `${PROMO_IMAGE_BASE_URL}/${filename}`);
 
 
 /*
